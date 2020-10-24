@@ -1,0 +1,5 @@
+# Auto line feed for text
+* text=auto
+
+# Set diff-type for files
+*.png -diff
