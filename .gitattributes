@@ -3,3 +3,4 @@
 
 # Set diff-type for files
 *.png -diff
+*.svg -diff
