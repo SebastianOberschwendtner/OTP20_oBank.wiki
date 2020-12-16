@@ -1,4 +1,6 @@
-Welcome to the OTP20_oBank wiki!
+![Header](01_Logos/Header_oBank_v002.png)
+
+# Welcome to the OTP20_oBank wiki!
 
 **Content:**
 - **Hardware:**
