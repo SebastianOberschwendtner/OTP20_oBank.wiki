@@ -7,19 +7,15 @@
 |PD_GPIO0| PD Controller| | PA11 |-|
 |PD_GPIO1| PD Controller| | PA12 |-|
 |PD_GPIO2| PD Controller| | PA13 |-|
-|ALRT1| Balancer| | PA3 |-|
-|EN_OTG| Charger| | PB7 |-|
-|CHRG_OK| Charger| | PA2 |-|
-|PROCHOT| Charger| | PA1 |-|
+|ALRT1| Balancer| IN | PA3 |-|
+|EN_OTG| Charger| OUT | PB5 |-|
+|EN_5V_USB| Power Supply| OUT | PB6 |-|
+|EN_5V_AUX| Power Supply| OUT | PB7 |-|
+|CHRG_OK| Charger| IN | PA2 |-|
+|PROCHOT| Charger| IN | PA1 |-|
 |LED0| Front Panel| OUT | PB0 |-|
 |LED1| Front Panel| OUT | PB1 |-|
-|LED2| Front Panel| OUT | PB2 |-|
-|LED3| Front Panel| OUT | PB3 |-|
-|LED4| Front Panel| OUT | PB4 |-|
-|BUTTON| Front Panel| IN | PA0 |-|
-|SCK| Front Panel| OUT| PA5 |SPI1_SCK &rarr; **AF0**|
-|SDO| Front Panel| OUT| PA7 |SPI1_SDO &rarr; **AF0**|
-|CD| Front Panel| OUT| PA6 |-|
-|CS| Front Panel| OUT| PA4 |SPI1_NSS &rarr; **AF0**|
-|RST_DISP| Front Panel| OUT| PA8 |-|
-|FLT| USB IO| IN| PC15 |-|
+|BUTTON (PD_GPIO3)| Front Panel| IN | PA0 |-|
+|SCL_DISP|Front Panel|OUT|PA8| I2C3_SCL &rarr; **AF7**|
+|SDA_DISP|Front Panel|I/O|PB4| I2C3_SDA &rarr; **AF7**|
+|FLT| USB IO| IN| PA4 |-|
