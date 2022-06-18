@@ -1,0 +1,42 @@
+@startuml SEQ_Main
+title Sequence Diagram of Main Firmware
+footer OTP20 oBank - Sebastian Oberschwendtner - 2022
+
+' All the involved tasks
+actor "Main User" as USER
+participant "System Task" as SYS 
+participant "Display Task" as DISP 
+participant "BMS Task" as BMS 
+participant "PD Task" as PD 
+
+' Normal Operation without user input
+activate SYS
+SYS --> SYS: Configure Sleep
+...
+SYS --> DISP: Sleep
+activate DISP 
+SYS --> BMS: Sleep
+deactivate DISP
+activate BMS
+SYS --> PD: Sleep
+deactivate BMS
+activate PD
+SYS --> SYS: Enable Sleep
+deactivate SYS
+deactivate DISP
+deactivate BMS
+deactivate PD
+...
+USER -->o SYS: Presses Button
+activate SYS
+SYS --> SYS: Wake up Devices
+SYS --> DISP: Wake
+activate DISP 
+SYS --> BMS: Wake
+deactivate DISP
+activate BMS
+SYS --> PD: Wake
+deactivate BMS
+activate PD
+
+@enduml

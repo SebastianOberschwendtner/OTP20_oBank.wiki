@@ -1,0 +1,15 @@
+@startuml ACT_Task_BMS
+title **BMS Task** Activity Diagram\n
+footer OTP20 oBank - Sebastian Oberschwendtner - 2022
+
+start
+:Initialize;
+' :**Start** State Machine;
+repeat
+    :Update BMS **Data**;
+    :**Handle** Charging;
+   :OTOS::yield(); 
+repeat while (True)
+stop
+
+@enduml

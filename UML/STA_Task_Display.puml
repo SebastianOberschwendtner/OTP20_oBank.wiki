@@ -1,0 +1,13 @@
+@startuml STA_Task_Display
+title **Task Display** State Diagram\n
+footer OTP20 oBank - Sebastian Oberschwendtner - 2022
+
+[*] -> Main_Info
+Main_Info --> Status_Info: **Event** Next_Page\n**Action** Clear_Buffer
+Status_Info --> Cell_Info: **Event** Next_Page\n**Action** Clear_Buffer
+Cell_Info --> Main_Info: **Event** Next_Page\n**Action** Clear_Buffer
+Main_Info -> Main_Info: **Event** Always\n**Action** Draw_Main_Info
+Status_Info -> Status_Info: **Event** Always\n**Action** Draw_Status_Info
+Cell_Info -> Cell_Info: **Event** Always\n**Action** Draw_Status_Info
+
+@enduml

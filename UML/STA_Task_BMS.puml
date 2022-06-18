@@ -1,0 +1,11 @@
+@startuml STA_Task_BMS
+title **BMS Task** State Diagram\n
+footer OTP20 oBank - Sebastian Oberschwendtner - 2022
+
+[*] -> Initialize
+Initialize --> Idle: **Event** Always
+Idle --> Active: **Event** Enable_Output
+Active --> Idle: **Event** Disable_Output
+Idle -> Charging: **Event** Input_Present
+Charging -> Idle: **Event** Input_Disconnected
+@enduml

@@ -1,0 +1,16 @@
+@startuml ACT_Task_Display
+title **System Task** Activity Diagram\n
+footer OTP20 oBank - Sebastian Oberschwendtner - 2022
+
+start
+:Initialize;
+:Get **IPC** Handles;
+:**Start** State Machine;
+repeat
+    :**Handle** State Machine;
+    :Send **Data** to display;
+   :OTOS::yield(); 
+repeat while (True)
+stop
+
+@enduml

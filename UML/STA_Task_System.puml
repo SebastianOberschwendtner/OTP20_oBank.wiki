@@ -1,0 +1,26 @@
+@startuml STA_Task_System
+' !theme spacelab
+title **System Task** State Diagram\n
+footer OTP20 oBank - Sebastian Oberschwendtner - 2022
+
+' States
+Initialize: **Entry**: Initialize
+Sleep: **Entry**: Enable Sleep\n**Exit**: Wake up
+Wait_Input: **Entry**: Reset Timeouts
+Info_Idle: **Entry**: Reset Timeouts
+
+' Transitions
+[*] -> Initialize
+Initialize -> Info_Idle: **Event**: Always
+Info_Idle --> Sleep : **Event**: User_Timeout\n**Guard**: not_charging
+note left 
+    The sleep mode can be exited with the event "always",
+    because the whole program is halted when sleeping and only
+    proceeds when the button is pressed.
+end note
+Sleep --> Info_Idle : **Event**: Always
+Info_Idle --> Wait_Input: **Event**: Button_Pressed
+Wait_Input --> Info_Idle: **Event**: Input_Timeout\n**Action**: Handle User Input
+
+
+@enduml
