@@ -3,11 +3,18 @@ title **Task Display** State Diagram\n
 footer OTP20 oBank - Sebastian Oberschwendtner - 2022
 
 [*] -> Main_Info
+' Change is pages
 Main_Info --> Status_Info: **Event** Next_Page\n**Action** Clear_Buffer
 Status_Info --> Cell_Info: **Event** Next_Page\n**Action** Clear_Buffer
-Cell_Info --> Main_Info: **Event** Next_Page\n**Action** Clear_Buffer
+Cell_Info --> SOC_Info: **Event** Next_Page\n**Action** Clear_Buffer
+SOC_Info --> Time_Info: **Event** Next_Page\n**Action** Clear_Buffer
+Time_Info --> Main_Info: **Event** Next_Page\n**Action** Clear_Buffer
+
+' Self transitions
 Main_Info -> Main_Info: **Event** Always\n**Action** Draw_Main_Info
 Status_Info -> Status_Info: **Event** Always\n**Action** Draw_Status_Info
 Cell_Info -> Cell_Info: **Event** Always\n**Action** Draw_Status_Info
+SOC_Info -> SOC_Info: **Event** Always\n**Action** Draw_Status_Info
+Time_Info -> Time_Info: **Event** Always\n**Action** Draw_Status_Info
 
 @enduml
